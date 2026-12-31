@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Black jack game</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="bg-green-500">
+    <div class="bg-green-800 m-auto mt-20 p-5 w-1/2 text-center text-white">
+      <h1 class="text-amber-500 text-4xl p-5 tracking-widest">Blackjack</h1>
+      <p id="message-el">want to play a game</p>
+      <p id="card-el">Cards:</p>
+      <p id="sum-el">Sum:</p>
+      <button
+        onclick="startGame()"
+        class="uppercase font-bold text-green-900 rounded px-8 m-2 bg-amber-600"
+      >
+        Start Game
+      </button>
+
+      <button
+        onclick="newCard()"
+        class="uppercase font-bold text-green-900 rounded px-8 m-2 bg-amber-600"
+      >
+        New Card
+      </button>
+      <p id="player-el"></p>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
