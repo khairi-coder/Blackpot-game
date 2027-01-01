@@ -10,6 +10,8 @@ let messageEl = document.getElementById("message-el");
 //let sumEl = document.getElementById("sum-el");
 let sumEl = document.querySelector("#sum-el");
 let cardEl = document.getElementById("card-el");
+let startGameButton = document.getElementById("start-game");
+let newCardButton = document.getElementById("new-card");
 let player = {
   name: "Ummulkhairi",
   chips: 149,
@@ -19,9 +21,9 @@ playerEl.textContent = player.name + " $" + player.chips;
 
 function getRandomCard() {
   let randomNumber = Math.floor(Math.random() * 13) + 1;
-  if (getRandomCard > 10) {
+  if (randomNumber > 10) {
     return 10;
-  } else if (getRandomCard === 1) {
+  } else if (randomNumber === 1) {
     return 11;
   } else {
     return randomNumber;
@@ -30,6 +32,7 @@ function getRandomCard() {
 
 function startGame() {
   isAlive = true;
+  hasBlackJack = false;
   let firstCard = getRandomCard();
   let secondCard = getRandomCard();
   card = [firstCard, secondCard];
@@ -58,8 +61,15 @@ function renderGame() {
 }
 
 function newCard() {
+  if (!isAlive || hasBlackJack) {
+    return;
+  }
+
   let Card = getRandomCard();
   sum += Card;
   card.push(Card);
   renderGame();
 }
+
+startGameButton.addEventListener("click", startGame);
+newCardButton.addEventListener("click", newCard);
